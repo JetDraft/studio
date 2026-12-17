@@ -1,10 +1,12 @@
 ![JetDraft — From idea to screen · A whale glides above sunlit clouds](docs/jetdraft-banner.webp)
 
-### A video editor built for AI filmmaking
+### A free, open-source video editor built for AI filmmaking
 
-Direct each shot, compare AI-generated takes, and edit picture and sound on one timeline
+Direct each shot, compare takes and edit picture and sound on one timeline
 
 [![Open live demo](docs/live-demo.svg)](https://jetdraft.pages.dev/)
+
+**Edit and export to MP4 for free** on your computer without an account, subscription or API key. AI generation is off by default. AI providers may charge for generation
 
 [Install](INSTALL.md) · [First edit](docs/FIRST_EDIT.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
