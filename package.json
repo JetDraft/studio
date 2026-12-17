@@ -1,0 +1,38 @@
+{
+  "name": "jetdraft-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "dev": "node scripts/start.mjs --dev",
+    "format": "prettier --write src test vite.config.ts",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && node scripts/notices.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "start:studio": "node scripts/start.mjs --studio",
+    "fixtures": "node scripts/fixtures.mjs",
+    "verify": "node scripts/health.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.39.0",
+    "@fontsource-variable/inter": "^5.2.8",
+    "lucide-react": "^0.548.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "prettier": "3.10.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  },
+  "license": "Apache-2.0",
+  "description": "Self-hosted filmmaking studio with a local API for creative agents",
+  "repository": "github:JetDraft/studio"
+}

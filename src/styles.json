@@ -1,0 +1,1079 @@
+[
+  {
+    "id": "model-default",
+    "name": "Стиль модели",
+    "subtitle": "",
+    "category": "model",
+    "image": "",
+    "rank": 0
+  },
+  {
+    "id": "photorealism",
+    "name": "Фотореализм",
+    "subtitle": "",
+    "category": "cinema",
+    "image": "",
+    "rank": 1
+  },
+  {
+    "id": "short-comic",
+    "name": "Короткий комикс",
+    "subtitle": "",
+    "category": "illustration",
+    "image": "",
+    "rank": 114
+  },
+  {
+    "id": "manga-comic",
+    "name": "Комикс в стиле манги",
+    "subtitle": "",
+    "category": "illustration",
+    "image": "",
+    "rank": 115
+  },
+  {
+    "id": "newspaper",
+    "name": "Газета",
+    "subtitle": "",
+    "category": "design",
+    "image": "",
+    "rank": 116
+  },
+  {
+    "id": "nature-wallpaper",
+    "name": "Обои с природой",
+    "subtitle": "",
+    "category": "cinema",
+    "image": "",
+    "rank": 117
+  },
+  {
+    "id": "cross-section",
+    "name": "Схема в разрезе",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 74,
+    "aliases": [
+      "В разрезе"
+    ]
+  },
+  {
+    "id": "night-flash",
+    "name": "Ночная вспышка",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 27
+  },
+  {
+    "id": "blueprint",
+    "name": "Чертежи",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 69,
+    "aliases": [
+      "Чертёж на синем"
+    ]
+  },
+  {
+    "id": "color-analysis",
+    "name": "Цветовой анализ",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 90,
+    "aliases": [
+      "Палитра образа"
+    ]
+  },
+  {
+    "id": "pixel",
+    "name": "Пиксель-арт",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 34,
+    "aliases": [
+      "Пиксельная история"
+    ]
+  },
+  {
+    "id": "makeup-guide",
+    "name": "Гид по макияжу",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 73,
+    "aliases": [
+      "Бьюти-редакция"
+    ]
+  },
+  {
+    "id": "scribble",
+    "name": "Каракули",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 55
+  },
+  {
+    "id": "bobblehead",
+    "name": "Фигурка-болванчик",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 66
+  },
+  {
+    "id": "photo-enhancement",
+    "name": "Улучшение фото",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 106,
+    "aliases": [
+      "Чистая фотография"
+    ]
+  },
+  {
+    "id": "royal-portrait",
+    "name": "Царский портрет",
+    "subtitle": "",
+    "category": "painting",
+    "image": "",
+    "rank": 111
+  },
+  {
+    "id": "clay-world",
+    "name": "Пластилиновый мир",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 14
+  },
+  {
+    "id": "model-kit",
+    "name": "Сборная модель",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 62
+  },
+  {
+    "id": "cartoon-family",
+    "name": "Мультяшная семья",
+    "subtitle": "",
+    "category": "material",
+    "image": "",
+    "rank": 112
+  },
+  {
+    "id": "family-70s",
+    "name": "Семья 70-х",
+    "subtitle": "",
+    "category": "retro",
+    "image": "",
+    "rank": 113
+  },
+  {
+    "id": "formal-80s-portrait",
+    "name": "Семья из 80-х",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 108,
+    "aliases": [
+      "Торжественный стиль 1980-х"
+    ]
+  },
+  {
+    "id": "family-costumes",
+    "name": "Семейные костюмы",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 109,
+    "aliases": [
+      "Костюмы для всей семьи"
+    ]
+  },
+  {
+    "id": "acrylic",
+    "name": "Акрил",
+    "subtitle": "",
+    "category": "painting",
+    "featured": true,
+    "image": "",
+    "rank": 40
+  },
+  {
+    "id": "felt",
+    "name": "Войлочная миниатюра",
+    "subtitle": "",
+    "category": "material",
+    "featured": true,
+    "image": "",
+    "rank": 13
+  },
+  {
+    "id": "tarot",
+    "name": "Карта Таро",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": true,
+    "image": "",
+    "rank": 47
+  },
+  {
+    "id": "marble-statue",
+    "name": "Мраморная статуя",
+    "subtitle": "",
+    "category": "material",
+    "featured": true,
+    "image": "",
+    "rank": 46
+  },
+  {
+    "id": "renaissance-portrait",
+    "name": "Ренессанс",
+    "subtitle": "",
+    "category": "painting",
+    "featured": false,
+    "image": "",
+    "rank": 107
+  },
+  {
+    "id": "marker-doodle",
+    "name": "Набросок маркером",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 110
+  },
+  {
+    "id": "caricature",
+    "name": "Карикатура",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 30
+  },
+  {
+    "id": "stickers",
+    "name": "Стикеры",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 32
+  },
+  {
+    "id": "chibi-stickers",
+    "name": "Чиби-стикеры",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 31
+  },
+  {
+    "id": "3d-avatar",
+    "name": "3D-аватар",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 12
+  },
+  {
+    "id": "mini-me",
+    "name": "Мини-я",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 15
+  },
+  {
+    "id": "enamel-pins",
+    "name": "Эмалевые значки",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 70
+  },
+  {
+    "id": "collectors-tin",
+    "name": "Коллекционная коробка",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 57
+  },
+  {
+    "id": "football-figurine",
+    "name": "Футбольная фигурка",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 68
+  },
+  {
+    "id": "anime-comic",
+    "name": "Чёрно-белая манга",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 37
+  },
+  {
+    "id": "handwritten",
+    "name": "Рисунок поверх фото",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 60
+  },
+  {
+    "id": "impressionist",
+    "name": "Импрессионизм",
+    "subtitle": "",
+    "category": "painting",
+    "featured": false,
+    "image": "",
+    "rank": 42
+  },
+  {
+    "id": "infographic-poster",
+    "name": "Инфографика",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 82
+  },
+  {
+    "id": "fantasy-newspaper",
+    "name": "Сказочная газета",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 64
+  },
+  {
+    "id": "film-strip",
+    "name": "Кинокадры на плёнке",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 26
+  },
+  {
+    "id": "studio-portrait",
+    "name": "Студийный портрет",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 65
+  },
+  {
+    "id": "soft-lighting",
+    "name": "Мягкий естественный свет",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 88
+  },
+  {
+    "id": "underwater",
+    "name": "Под водой",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 58
+  },
+  {
+    "id": "hyperreal-macro",
+    "name": "Гиперреалистичное макро",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 52
+  },
+  {
+    "id": "landscape",
+    "name": "Кинопейзаж",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 56
+  },
+  {
+    "id": "wanderlust",
+    "name": "Дневник путешествий",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 53
+  },
+  {
+    "id": "80s-flashback",
+    "name": "Восьмидесятые",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 2
+  },
+  {
+    "id": "70s-portrait",
+    "name": "Семидесятые",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 63
+  },
+  {
+    "id": "y2k-digicam",
+    "name": "Цифровая камера 2000-х",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 28
+  },
+  {
+    "id": "photo-booth",
+    "name": "Фотобудка",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 29
+  },
+  {
+    "id": "arcade-16bit",
+    "name": "Аркада 16-bit",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 35
+  },
+  {
+    "id": "oktoberfest",
+    "name": "Баварская открытка",
+    "subtitle": "",
+    "category": "retro",
+    "featured": false,
+    "image": "",
+    "rank": 50
+  },
+  {
+    "id": "interior-design",
+    "name": "Журнальный интерьер",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 79
+  },
+  {
+    "id": "dorm-redesign",
+    "name": "Уютная комната",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": false,
+    "image": "",
+    "rank": 103
+  },
+  {
+    "id": "disco-mirror",
+    "name": "Зеркальное диско",
+    "subtitle": "",
+    "category": "material",
+    "featured": false,
+    "image": "",
+    "rank": 54
+  },
+  {
+    "id": "app-design",
+    "name": "Дизайн приложения",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 77
+  },
+  {
+    "id": "icon-design",
+    "name": "Пиктограммы",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 91
+  },
+  {
+    "id": "hairstyles",
+    "name": "Портрет и укладка",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 92
+  },
+  {
+    "id": "desk-setup",
+    "name": "Рабочее пространство",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 96
+  },
+  {
+    "id": "aerial-view",
+    "name": "С высоты",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 99
+  },
+  {
+    "id": "summer-list",
+    "name": "Летний скетчбук",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": false,
+    "image": "",
+    "rank": 86
+  },
+  {
+    "id": "drawing-realism",
+    "name": "Рисунок оживает",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 98
+  },
+  {
+    "id": "sports-colors",
+    "name": "Цвета команды",
+    "subtitle": "",
+    "category": "design",
+    "featured": false,
+    "image": "",
+    "rank": 105
+  },
+  {
+    "id": "sports-photo",
+    "name": "Спортивная съёмка",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": false,
+    "image": "",
+    "rank": 100
+  },
+  {
+    "id": "watercolor",
+    "name": "Акварель",
+    "subtitle": "",
+    "category": "painting",
+    "featured": null,
+    "image": "",
+    "rank": 25
+  },
+  {
+    "id": "cinematic-3d",
+    "name": "Объёмная анимация",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 16
+  },
+  {
+    "id": "anime",
+    "name": "Аниме",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": null,
+    "image": "",
+    "rank": 11
+  },
+  {
+    "id": "paper",
+    "name": "Бумажная аппликация",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 33
+  },
+  {
+    "id": "clay",
+    "name": "Пластилин",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 45
+  },
+  {
+    "id": "comic",
+    "name": "Графический роман",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": null,
+    "image": "",
+    "rank": 36
+  },
+  {
+    "id": "pencil",
+    "name": "Карандашный рисунок",
+    "subtitle": "",
+    "category": "painting",
+    "featured": null,
+    "image": "",
+    "rank": 38
+  },
+  {
+    "id": "movie-poster",
+    "name": "Киноплакат",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 84
+  },
+  {
+    "id": "80s-fitness",
+    "name": "Фитнес восьмидесятых",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 104
+  },
+  {
+    "id": "glam-doll",
+    "name": "Гламурная кукла",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 44
+  },
+  {
+    "id": "ornament",
+    "name": "Ёлочная игрушка",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 48
+  },
+  {
+    "id": "fashion-editorial",
+    "name": "Модная съёмка",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 87
+  },
+  {
+    "id": "dress-up-cutout",
+    "name": "Бумажный гардероб",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": null,
+    "image": "",
+    "rank": 51
+  },
+  {
+    "id": "oil-painting",
+    "name": "Масляная живопись",
+    "subtitle": "",
+    "category": "painting",
+    "featured": null,
+    "image": "",
+    "rank": 41
+  },
+  {
+    "id": "drink-commercial",
+    "name": "Рекламный натюрморт",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 97
+  },
+  {
+    "id": "poster-design",
+    "name": "Графический постер",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 76
+  },
+  {
+    "id": "logo-design",
+    "name": "Знаковая графика",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 80
+  },
+  {
+    "id": "editorial-illustration",
+    "name": "Редакционная иллюстрация",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": null,
+    "image": "",
+    "rank": 59
+  },
+  {
+    "id": "product-photo",
+    "name": "Предметная фотография",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 94
+  },
+  {
+    "id": "merch-design",
+    "name": "Принт и мерч",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 95
+  },
+  {
+    "id": "flyer-design",
+    "name": "Афишная графика",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 71
+  },
+  {
+    "id": "book-cover",
+    "name": "Книжная обложка",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 85
+  },
+  {
+    "id": "packaging-design",
+    "name": "Упаковочная иллюстрация",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 102
+  },
+  {
+    "id": "ad-campaign",
+    "name": "Кампейн",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 83
+  },
+  {
+    "id": "video-thumbnail",
+    "name": "Обложка видео",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 89
+  },
+  {
+    "id": "website-mockup",
+    "name": "Веб-эстетика",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 75
+  },
+  {
+    "id": "slam-dunk",
+    "name": "Баскетбольный кадр",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 72
+  },
+  {
+    "id": "dad-coupons",
+    "name": "Иллюстрированные купоны",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 81
+  },
+  {
+    "id": "past-present",
+    "name": "Тогда и сейчас",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 101
+  },
+  {
+    "id": "good-morning",
+    "name": "Доброе утро",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 78
+  },
+  {
+    "id": "pop-art",
+    "name": "Поп-арт",
+    "subtitle": "",
+    "category": "illustration",
+    "featured": null,
+    "image": "",
+    "rank": 43
+  },
+  {
+    "id": "ink-wash",
+    "name": "Тушь и отмывка",
+    "subtitle": "",
+    "category": "painting",
+    "featured": null,
+    "image": "",
+    "rank": 39
+  },
+  {
+    "id": "fisheye",
+    "name": "Фишай",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 67
+  },
+  {
+    "id": "holiday-portrait",
+    "name": "Праздничный портрет",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 93
+  },
+  {
+    "id": "art-school",
+    "name": "Арт-школа",
+    "subtitle": "",
+    "category": "painting",
+    "featured": null,
+    "image": "",
+    "rank": 49
+  },
+  {
+    "id": "sugar-cookie",
+    "name": "Сахарное печенье",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 61
+  },
+  {
+    "id": "candid-ugc",
+    "name": "Живые кадры",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 3
+  },
+  {
+    "id": "cinematic-drama",
+    "name": "Кинодрама",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 4
+  },
+  {
+    "id": "surreal-play",
+    "name": "Сюрреализм",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": null,
+    "image": "",
+    "rank": 5
+  },
+  {
+    "id": "lo-fi-retro",
+    "name": "Lo-fi и ретротехника",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 7
+  },
+  {
+    "id": "scrapbook",
+    "name": "Скрапбук и фотоколлаж",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 6
+  },
+  {
+    "id": "tactile-glass",
+    "name": "Тактильное стекло",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 9
+  },
+  {
+    "id": "dreamy-outlands",
+    "name": "Туманное фэнтези",
+    "subtitle": "",
+    "category": "worlds",
+    "featured": null,
+    "image": "",
+    "rank": 8
+  },
+  {
+    "id": "poetcore",
+    "name": "Поэтичное ретро",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 18
+  },
+  {
+    "id": "neo-deco",
+    "name": "Нео-ар-деко",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 21
+  },
+  {
+    "id": "cosmic-chrome",
+    "name": "Космический хром",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 20
+  },
+  {
+    "id": "gothic-romance",
+    "name": "Готическая романтика",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 22
+  },
+  {
+    "id": "gummy-world",
+    "name": "Желейный мир",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 19
+  },
+  {
+    "id": "cool-blue",
+    "name": "Ледяной голубой",
+    "subtitle": "",
+    "category": "cinema",
+    "featured": null,
+    "image": "",
+    "rank": 23
+  },
+  {
+    "id": "maximalist-retro",
+    "name": "Ретромаксимализм",
+    "subtitle": "",
+    "category": "retro",
+    "featured": null,
+    "image": "",
+    "rank": 24
+  },
+  {
+    "id": "plush-world",
+    "name": "Плюшевый мир",
+    "subtitle": "",
+    "category": "material",
+    "featured": null,
+    "image": "",
+    "rank": 10
+  },
+  {
+    "id": "zine-print",
+    "name": "Авторский зин",
+    "subtitle": "",
+    "category": "design",
+    "featured": null,
+    "image": "",
+    "rank": 17
+  }
+]

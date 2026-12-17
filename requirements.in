@@ -1,0 +1,14 @@
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+httpx==0.29.0
+cryptography==51.0.1
+pillow==13.0.0
+numpy==2.4.6
+opencv-python-headless==4.13.0.92
+onnxruntime==1.23.2
+chardet==7.7.0
+defusedxml==0.7.1
+legacy-doc==0.2.1
+striprtf==0.0.35
+playwright==1.62.0

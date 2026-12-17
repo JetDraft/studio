@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible editing, install or export problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns use SECURITY.md. Never paste tokens, project files or raw logs."
+  - type: input
+    id: build
+    attributes:
+      label: JetDraft version or commit, OS and browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps in a clean workspace
+      description: Use synthetic test patterns or describe the media properties.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="JetDraft">
+  <title>JetDraft</title>
+  <g transform="translate(-177 -111)">
+    <path fill="#FE5E43" d="M675 136 588 422C557 524 455 598.5 354 598.5C261 598.5 191 541 191 457C191 431 195 404 201 381C208 434 284 483 347 483C394 483 423 459 437 417L507 194Z"/>
+    <path fill="#FE9B60" d="M423 336.5C388 317 350 304.5 314 304.5C258 304.5 214 328.5 214 366C214 401 248 431 290 450C305 407 372 354 423 336.5Z"/>
+  </g>
+</svg>

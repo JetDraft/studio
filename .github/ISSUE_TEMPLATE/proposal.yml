@@ -1,0 +1,17 @@
+name: Workflow improvement
+description: Propose a specific change for filmmakers or developers
+title: "[Workflow] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to make, and where does the workflow slow down?
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: What would a successful edit look like?
+      description: Give a short, reproducible acceptance test without personal project data.
+    validations:
+      required: true
