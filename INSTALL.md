@@ -4,7 +4,7 @@ This guide is for a person or a coding agent on the editing computer. Run one st
 
 ## 1. Verify the source
 
-Clone [JetDraft/studio](https://github.com/JetDraft/studio) over HTTPS. The [demo site](https://jetdraft.pages.dev/#install) provides an installation prompt with an exact 40-character commit. If the prompt specifies a commit, use that revision. The public checkout requires no GitHub account. If cloning fails or asks for credentials, stop and report the error. Never use a mirror or request a password.
+Clone [JetDraft/studio](https://github.com/JetDraft/studio) over HTTPS. The [demo site](https://jetdraft.com/#install) provides an installation prompt with an exact 40-character commit. If the prompt specifies a commit, use that revision. The public checkout requires no GitHub account. If cloning fails or asks for credentials, stop and report the error. Never use a mirror or request a password.
 
 If the requested commit is already checked out in a fresh directory, verify the remote and commit, then skip cloning. Otherwise pick a new, empty path outside cloud sync. Never run these steps over an existing installation or in a directory containing `.data`. Clone without checking out files first.
 

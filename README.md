@@ -4,11 +4,11 @@
 
 Direct each shot, compare takes and edit picture and sound on one timeline
 
-[![Open live demo](docs/live-demo.svg)](https://jetdraft.pages.dev/)
+[![Open live demo](docs/live-demo.svg)](https://jetdraft.com/)
 
 **Edit and export to MP4 for free** on your computer without an account, subscription or API key. AI generation is off by default. AI providers may charge for generation
 
-[Install](INSTALL.md) · [First edit](docs/FIRST_EDIT.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
+[Install](INSTALL.md) · [First edit](docs/FIRST_EDIT.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md) · [mail@jetdraft.com](mailto:mail@jetdraft.com)
 
 ## Give your coding agent the install guide
 
