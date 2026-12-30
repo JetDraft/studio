@@ -1,4 +1,5 @@
 import { tr } from '../i18n.ts'
+import { timelineAudioMuteLabel } from '../audioMuteLabel.ts'
 import { useRef, useState } from 'react'
 import { Music2, Sparkles, Trash2, Upload, Volume2, VolumeX } from 'lucide-react'
 import { api, submitJobs, uploadMedia } from '../api'
@@ -73,7 +74,7 @@ export function SceneAudioMute({ scene, lane, compact = false }: { scene: Scene;
   const { changeProject, toast } = useStudio()
   const [saving, setSaving] = useState(false)
   const muted = sceneAudioFader(scene, lane).muted
-  const title = (muted ? tr('Включить') : tr('Выключить')) + ' · ' + audioLaneNames[lane] + ' · ' + scene.name
+  const title = timelineAudioMuteLabel(muted, audioLaneNames[lane], scene.name)
   return <IconButton label={title} icon={muted ? VolumeX : Volume2} active={muted} aria-pressed={muted} disabled={saving}
     className={compact ? 'scene-lane-mute' : undefined} onClick={async () => {
       setSaving(true)

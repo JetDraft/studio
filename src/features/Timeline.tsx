@@ -1,4 +1,5 @@
 import { systemMessage, tr } from '../i18n.ts'
+import { timelineAudioMuteLabel } from '../audioMuteLabel.ts'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import {
   AudioLines,
@@ -106,7 +107,7 @@ function TrackMute({
   saving: boolean
   toggle: () => void
 }) {
-  const label = (muted ? tr('Включить') : tr('Выключить')) + tr(' дорожку «') + title + tr('» во всём фильме')
+  const label = timelineAudioMuteLabel(muted, title)
   return (
     <button
       className="track-mute"
