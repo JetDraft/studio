@@ -467,7 +467,9 @@ class ProductionTest(unittest.TestCase):
                 snapshot = client.get('/api/v1/workspace').json()
                 clip = dict(url='/media/s1-a.mp4', poster='/media/s1-a.webp', duration=8, start=2)
                 s = snapshot['workspace']['projects'][0]['scenes'][0]
-                s.update(source=clip, takes=[dict(clip, id='take-1', model='fixture', duration=6)], takeId='take-1')
+                s.update(source=clip, takes=[dict(clip, id='take-1', model='fixture', duration=6, version=1),
+                                             dict(clip, id='take-2', model='fixture', start=1, duration=4, version=2)],
+                         takeId='take-1', takeLocked=True, previewTakeId='take-2', transitionEnd=dict(type='fadewhite', frames=12))
                 s['mix']['music'].update(url='/media/station.wav', offset=1)
                 s['dialogue'] = dict(status='ready', language='ru', edited=True, cues=[dict(
                     start=2, end=6, kind='speech', speaker='on', text='Добрый вечер.')])
@@ -486,7 +488,18 @@ class ProductionTest(unittest.TestCase):
                 trimmed = client.post('/api/v1/actions/trim_scene', json=edit)
                 self.assertEqual(trimmed.status_code, 200, trimmed.text)
                 right = client.get('/api/v1/projects/' + project).json()['project']['scenes'][1]
-                self.assertEqual((right['source']['start'], right['seconds'], right['takeId']), (7, 2, ''))
+                self.assertEqual((right['source']['start'], right['seconds'], right['takeId']), (7, 2, 'take-1'))
+                self.assertEqual(right['source']['url'], clip['url'])
+                self.assertEqual(right['source']['duration'], 2)
+                self.assertEqual([(take['id'], take['start'], take['duration']) for take in right['takes']],
+                                 [('take-1', 5.75, 1.5), ('take-2', 3.5, 1)])
+                self.assertEqual([take['url'] for take in right['takes']], [clip['url'], clip['url']])
+                self.assertEqual((right['takeLocked'], right['previewTakeId']), (True, 'take-2'))
+                self.assertEqual(right['transitionIn']['type'], 'cut')
+                self.assertEqual(right['transitionEnd'], dict(type='fadewhite', frames=12))
+                self.assertEqual(right['mix']['music']['offset'], 4.75)
+                self.assertEqual(right['revision'], edit['revision'] + 1)
+                self.assertEqual(client.post('/api/v1/actions/trim_scene', json=edit).status_code, 409)
 
     def test_script_upload_preserves_original_documents_and_rejects_invalid_word(self):
         from server.assistant_files import read_document

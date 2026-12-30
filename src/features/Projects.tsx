@@ -35,7 +35,7 @@ import {
   moveScene,
   number,
   secondsText,
-  sliceScene,
+  trimScene,
   splitScene,
   updateProject,
   type Mode,
@@ -861,7 +861,7 @@ export function SceneForm() {
     await changeProject(
       (pr) => ({
         ...pr,
-        scenes: pr.scenes.map((v) => (v.id === scene.id ? sliceScene(v, inPoint, outPoint) : v)),
+        scenes: pr.scenes.map((v) => (v.id === scene.id ? trimScene(v, inPoint, outPoint) : v)),
       }),
       'Обрезана сцена',
       name,

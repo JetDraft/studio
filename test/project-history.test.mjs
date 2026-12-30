@@ -6,6 +6,7 @@ import {
   moveScene,
   removeTake,
   splitScene,
+  trimScene,
   updateScene,
 } from '../src/model.ts'
 import { HistoryConflict, projectEdit, sceneEdit } from '../src/projectHistory.ts'
@@ -71,6 +72,36 @@ test('a cut is one step and restores both ranges and stable IDs after a server r
   )
   assert.ok(redone.scenes[0].revision > undone.scenes[0].revision)
   assert.deepEqual(order(entry.apply(saved(redone), 'undo')), ['a', 'b'])
+})
+
+test('trim undo and redo restore take ranges without dropping the locked selection or preview', () => {
+  const before = project('a', 'b')
+  const [a, b] = before.scenes
+  a.source = { ...take('source'), start: 15 }
+  a.takes = [take('selected', 2), { ...take('preview', 4), duration: 6 }]
+  a.takeId = 'selected'
+  a.takeLocked = true
+  a.previewTakeId = 'preview'
+  a.transitionEnd = { type: 'fadewhite', frames: 24 }
+  const after = { ...before, scenes: [trimScene(a, 0, 7), b] }
+  const entry = projectEdit(before, after, 'Trim')
+  const restored = entry.apply(saved(after), 'undo')
+  assert.deepEqual(restored.scenes[0].source, a.source)
+  assert.deepEqual(restored.scenes[0].takes, a.takes)
+  assert.equal(restored.scenes[0].seconds, 8)
+  assert.equal(restored.scenes[0].takeId, 'selected')
+  assert.equal(restored.scenes[0].takeLocked, true)
+  assert.equal(restored.scenes[0].previewTakeId, 'preview')
+  assert.deepEqual(restored.scenes[0].transitionEnd, a.transitionEnd)
+  assert.ok(restored.scenes[0].revision > after.scenes[0].revision)
+  const redone = entry.apply(saved(restored), 'redo')
+  assert.deepEqual(redone.scenes[0].source, after.scenes[0].source)
+  assert.deepEqual(redone.scenes[0].takes, after.scenes[0].takes)
+  assert.equal(redone.scenes[0].seconds, 7)
+  assert.equal(redone.scenes[0].takeLocked, true)
+  assert.equal(redone.scenes[0].previewTakeId, 'preview')
+  assert.ok(redone.scenes[0].revision > restored.scenes[0].revision)
+  assert.deepEqual(redone.scenes[1], b)
 })
 
 test('undoing a reorder preserves a newly inserted scene and edits to a moved scene', () => {

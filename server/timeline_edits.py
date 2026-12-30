@@ -39,7 +39,7 @@ def last_take_version(scene):
     return max([len(scene['takes']), scene.get('lastTakeVersion', 0), *(take.get('version', 1) for take in scene['takes'])])
 
 
-def trim_scene(scene, start, end):
+def _slice_scene(scene, start, end):
     first, last = current_frame(scene, start), current_frame(scene, max(start, end - FRAME))
     length = end - start
     part = dict(scene, seconds=length, revision=scene['revision'] + 1, takeId='', takes=[],
@@ -92,38 +92,44 @@ def trim_scene(scene, start, end):
     return part
 
 
-def split_scene(scene, at):
+def trim_scene(scene, start, end):
+    """Trim the editing timeline without dropping existing take selections or media."""
+    part = _slice_scene(scene, start, end)
     selected = next((take for take in scene['takes'] if take['id'] == scene['takeId']), None)
     output_length = selected['duration'] if selected else scene['seconds']
     voice = scene.get('voiceover')
+    first, fraction = start / scene['seconds'], part['seconds'] / scene['seconds']
+
+    def span(clip):
+        return dict(start=clip['start'] + clip['duration'] * first, duration=clip['duration'] * fraction)
+
+    if scene.get('source'):
+        part['source'].update(span(scene['source']))
+    part.update(takes=[dict(take, **span(take)) for take in scene['takes']], takeId=scene['takeId'])
+    if 'takeLocked' in scene:
+        part['takeLocked'] = scene['takeLocked']
+    if 'previewTakeId' in scene:
+        part['previewTakeId'] = scene['previewTakeId']
+    if voice:
+        voice_start, length = voice['seconds'] * first, voice['seconds'] * fraction
+        part['voiceover'] = dict(voice, seconds=length, lines=[
+            dict(line, start=max(0, line['start'] - voice_start), end=min(length, line['end'] - voice_start))
+            for line in voice['lines'] if line['start'] < voice_start + length and line['end'] > voice_start])
+    for track, layer in scene['mix'].items():
+        if layer['url']:
+            track_length = voice['seconds'] if voice and track == 'voice' and voice['track'] == layer['url'] else output_length
+            part['mix'][track]['offset'] = layer.get('offset', 0) + track_length * first
+    return part
+
+
+def split_scene(scene, at):
     parts = []
     for start, end in ((0, at), (at, scene['seconds'])):
         part = trim_scene(scene, start, end)
-        first, fraction = start / scene['seconds'], part['seconds'] / scene['seconds']
-
-        def span(clip):
-            return dict(start=clip['start'] + clip['duration'] * first, duration=clip['duration'] * fraction)
-
         if start:
             part.update(id=uid(), name=scene['name'] + ' · 2', transitionIn=dict(type='cut', frames=12))
             part.pop('transitionStart', None)
         else:
             part.pop('transitionEnd', None)
-        if scene.get('source'):
-            part['source'].update(span(scene['source']))
-        part.update(takes=[dict(take, **span(take)) for take in scene['takes']], takeId=scene['takeId'])
-        if scene.get('takeLocked'):
-            part['takeLocked'] = True
-        if 'previewTakeId' in scene:
-            part['previewTakeId'] = scene['previewTakeId']
-        if voice:
-            voice_start, length = voice['seconds'] * first, voice['seconds'] * fraction
-            part['voiceover'] = dict(voice, seconds=length, lines=[
-                dict(line, start=max(0, line['start'] - voice_start), end=min(length, line['end'] - voice_start))
-                for line in voice['lines'] if line['start'] < voice_start + length and line['end'] > voice_start])
-        for track, layer in scene['mix'].items():
-            if layer['url']:
-                track_length = voice['seconds'] if voice and track == 'voice' and voice['track'] == layer['url'] else output_length
-                part['mix'][track]['offset'] = layer.get('offset', 0) + track_length * first
         parts.append(part)
     return parts
