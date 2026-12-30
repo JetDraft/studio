@@ -757,7 +757,7 @@ ACTIONS = {
     'add_middle_frame': Action(MiddleFrame, 'Plan an intermediate keyframe at a time inside the scene, with a shot description. It becomes a generation target without changing the timeline or dialogue.', True),
     'review_frame': Action(ReviewFrame, 'Mark the exact current frame as visually reviewed, or clear its mark. Inspect the image first and only record a review when authorized by the current assignment.', True),
     'apply_continuity': Action(ApplyContinuity, 'Apply the selected reshoot route analysis. Adds original timed depth guides and preserves manually selected keyframes.', True),
-    'trim_scene': Action(Trim, 'Trim a scene to a range in scene-relative seconds, like the editor. This clears its selected generated takes; use the explicit user instruction for this edit.', True),
+    'trim_scene': Action(Trim, 'Trim a scene to a range in scene-relative seconds, like the editor. Existing takes keep their proportional ranges and selections; use the explicit user instruction for this edit.', True),
     'split_scene': Action(Split, 'Split one scene at the given scene-relative second, preserving source and generated clip ranges.', True),
     'remove_scene': Action(SceneVersion, 'Remove a scene and cancel its jobs. Use only when the user explicitly requested the removal.', True),
     'save_visual': Action(VisualInput, 'Create or edit a character, background or prop and optionally save an uploaded image as a look. Use a canonical source project for reusable looks.', True),

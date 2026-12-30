@@ -38,6 +38,7 @@ import {
   locate,
   remap,
   sliceScene,
+  trimScene,
   splitScene,
   specFor,
   updateScene,
@@ -314,6 +315,85 @@ test('Trim and split preserve source offsets, relative frame times and audio off
   assert.equal(s.mix.music.offset, 1)
   assert.throws(() => sliceScene(s, 1, 12))
 })
+test('Trimming a four-second shot by one second keeps its cut and existing media', () => {
+  const first = blankScene('First', 4), second = blankScene('Second', 4)
+  first.source = { url: '/media/s1-a.mp4', poster: 'poster', start: 0, duration: 4 }
+  first.takes = [{ ...first.source, id: 'version-1', version: 1, model: 'fixture' }]
+  first.takeId = 'version-1'
+  const before = JSON.stringify(first)
+  const edited = trimScene(first, 0, 3)
+  assert.equal(edited.id, first.id)
+  assert.equal(edited.revision, first.revision + 1)
+  assert.equal(edited.seconds, 3)
+  assert.equal(edited.source.url, first.source.url)
+  assert.equal(edited.source.duration, 3)
+  assert.equal(edited.takeId, 'version-1')
+  assert.deepEqual(edited.takes, [{ ...first.takes[0], duration: 3 }])
+  assert.equal(previewTake(edited).id, 'version-1')
+  for (const basis of ['source', 'result']) {
+    const list = spans([edited, second], basis)
+    assert.equal(list[1].start, 3)
+    assert.equal(locate(list, 3 - 1 / 24).scene.id, first.id)
+    assert.equal(locate(list, 3).scene.id, second.id)
+    assert.equal(list[1].start + list[1].length, 7)
+  }
+  assert.equal(JSON.stringify(first), before)
+})
+
+test('Timeline trim maps offset source, selected and preview takes and keeps the edit metadata', () => {
+  const { s } = fixture()
+  const media = { url: 'asset:raw', poster: 'a', start: 20, duration: 12 }
+  s.source = media
+  s.takes = [
+    { id: 'selected', url: 'asset:one', poster: 'a', start: 2, duration: 8, version: 2 },
+    { id: 'preview', url: 'asset:two', poster: 'b', start: 1, duration: 6, version: 4 },
+  ]
+  s.takeId = 'selected'
+  s.previewTakeId = 'preview'
+  s.takeLocked = true
+  s.lastTakeVersion = 7
+  s.transitionIn = { type: 'cut', frames: 12 }
+  s.transitionStart = { type: 'fadeblack', frames: 12 }
+  s.transitionEnd = { type: 'fadewhite', frames: 24 }
+  s.mix.music = { name: 'music', url: 'asset:music', gain: 0.4, muted: false, offset: 1 }
+  s.mix.voice = { name: 'voice', url: 'asset:voice', gain: 0.8, muted: false, offset: 0.5 }
+  s.voiceover = { target: 'original', track: 'asset:voice', seconds: 12, lines: [
+    { start: 0, end: 1, text: 'before' },
+    { start: 2, end: 5, text: 'inside-left' },
+    { start: 7, end: 11, text: 'inside-right' },
+  ] }
+  const original = JSON.stringify(s)
+  const next = trimScene(s, 2.5, 7.5)
+  assert.equal(next.seconds, 5)
+  assert.deepEqual([next.source.url, next.source.start, next.source.duration], ['asset:raw', 23, 6])
+  assert.deepEqual(next.takes.map((take) => [take.id, take.url, take.start, take.duration]), [
+    ['selected', 'asset:one', 4, 4], ['preview', 'asset:two', 2.5, 3],
+  ])
+  assert.equal(next.takeId, 'selected')
+  assert.equal(previewTake(next).id, 'preview')
+  assert.equal(next.takeLocked, true)
+  assert.equal(next.lastTakeVersion, 7)
+  assert.equal(next.revision, s.revision + 1)
+  assert.deepEqual(next.transitionIn, s.transitionIn)
+  assert.deepEqual(next.transitionStart, s.transitionStart)
+  assert.deepEqual(next.transitionEnd, s.transitionEnd)
+  assert.equal(next.mix.music.offset, 3)
+  assert.equal(next.mix.voice.offset, 3.5)
+  assert.equal(next.voiceover.seconds, 6)
+  assert.deepEqual(next.voiceover.lines.map((line) => [line.start, line.end, line.text]), [
+    [0, 2, 'inside-left'], [4, 6, 'inside-right'],
+  ])
+  assert.equal(JSON.stringify(s), original)
+  assert.equal(sliceScene(s, 2.5, 7.5).takes.length, 0)
+  assert.throws(() => trimScene(s, 7, 5))
+  const sourceOnly = trimScene({ ...s, takes: [], takeId: '', previewTakeId: undefined, takeLocked: undefined }, 2.5, 7.5)
+  assert.equal(sourceOnly.source.start, 23)
+  assert.equal(sourceOnly.source.duration, 6)
+  assert.deepEqual(sourceOnly.takes, [])
+  assert.equal(sourceOnly.takeId, '')
+  assert.equal(sourceOnly.mix.music.offset, 3.5)
+})
+
 test('A razor cut partitions the source, mounted take, preview take and sound', () => {
   const { s, p } = fixture()
   const entry = { type: 'wipeleft', frames: 8 }

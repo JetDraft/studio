@@ -980,6 +980,55 @@ export function sliceScene(s: Scene, start: number, end: number, newShot = false
   }
 }
 
+// Timeline edits retain the existing takes as ranges of their original media. Keep
+// sliceScene separate for callers that only need a source/storyboard slice.
+function timelineSlice(scene: Scene, start: number, end: number, newShot = false): Scene {
+  const part = sliceScene(scene, start, end, newShot)
+  const from = start / scene.seconds
+  const fraction = part.seconds / scene.seconds
+  // Source, selected take, preview take and recorded speech may have different durations.
+  function range(clip: Clip) {
+    return { start: clip.start + clip.duration * from, duration: clip.duration * fraction }
+  }
+  const outputLength = activeTake(scene)?.duration ?? scene.seconds
+  const voiceover = scene.voiceover
+  const voiceStart = voiceover ? voiceover.seconds * from : 0
+  const voiceLength = voiceover ? voiceover.seconds * fraction : 0
+  const voiceEnd = voiceStart + voiceLength
+  for (const track of Object.keys(scene.mix) as Track[]) {
+    const layer = scene.mix[track]
+    if (!layer.url) continue
+    const offset = track === 'voice' && voiceover?.track === layer.url ? voiceStart : outputLength * from
+    part.mix[track] = { ...layer, offset: (layer.offset || 0) + offset }
+  }
+  return {
+    ...part,
+    source: scene.source && part.source ? { ...part.source, ...range(scene.source) } : undefined,
+    takes: scene.takes.map((take) => ({ ...take, ...range(take) })),
+    takeId: scene.takeId,
+    takeLocked: scene.takeLocked,
+    previewTakeId: scene.previewTakeId,
+    lastTakeVersion: lastTakeVersion(scene),
+    ...(voiceover && {
+      voiceover: {
+        ...voiceover,
+        seconds: voiceLength,
+        lines: voiceover.lines
+          .filter((line) => line.start < voiceEnd && line.end > voiceStart)
+          .map((line) => ({
+            ...line,
+            start: Math.max(0, line.start - voiceStart),
+            end: Math.min(voiceLength, line.end - voiceStart),
+          })),
+      },
+    }),
+  }
+}
+
+export function trimScene(scene: Scene, start: number, end: number): Scene {
+  return timelineSlice(scene, start, end)
+}
+
 export function splitScene(project: Project, expected: Scene, cut: number, rightId: string): Project {
   const index = project.scenes.findIndex((s) => s.id === expected.id)
   const scene = project.scenes[index]
@@ -993,49 +1042,11 @@ export function splitScene(project: Project, expected: Scene, cut: number, right
     throw Error(tr('Сцена изменилась. Выберите позицию разреза ещё раз.'))
   if (!(cut > 0 && cut < scene.seconds)) throw Error(tr('Выберите позицию внутри сцены.'))
 
-  const outputLength = activeTake(scene)?.duration ?? scene.seconds
   function piece(start: number, end: number) {
     const right = start > 0
-    const part = sliceScene(scene, start, end, right)
-    const from = start / scene.seconds
-    const fraction = part.seconds / scene.seconds
-    // The same cut can have different offsets in the source and in each take.
-    function range(clip: Clip) {
-      return { start: clip.start + clip.duration * from, duration: clip.duration * fraction }
-    }
-    const takes = scene.takes.map((take) => ({ ...take, ...range(take) }))
-    const voiceover = scene.voiceover
-    const voiceStart = voiceover ? voiceover.seconds * from : 0
-    const voiceLength = voiceover ? voiceover.seconds * fraction : 0
-    const voiceEnd = voiceStart + voiceLength
-    for (const track of Object.keys(scene.mix) as Track[]) {
-      const layer = scene.mix[track]
-      if (!layer.url) continue
-      const offset = track === 'voice' && voiceover?.track === layer.url ? voiceStart : outputLength * from
-      part.mix[track] = { ...layer, offset: (layer.offset || 0) + offset }
-    }
     return {
-      ...part,
+      ...timelineSlice(scene, start, end, right),
       ...(right ? { id: rightId, transitionIn: noTransition } : { transitionEnd: undefined }),
-      source: scene.source && part.source ? { ...part.source, ...range(scene.source) } : undefined,
-      takes,
-      takeId: scene.takeId,
-      takeLocked: scene.takeLocked,
-      previewTakeId: scene.previewTakeId,
-      lastTakeVersion: lastTakeVersion(scene),
-      ...(voiceover && {
-        voiceover: {
-          ...voiceover,
-          seconds: voiceLength,
-          lines: voiceover.lines
-            .filter((line) => line.start < voiceEnd && line.end > voiceStart)
-            .map((line) => ({
-              ...line,
-              start: Math.max(0, line.start - voiceStart),
-              end: Math.min(voiceLength, line.end - voiceStart),
-            })),
-        },
-      }),
     }
   }
 
