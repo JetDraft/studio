@@ -44,6 +44,46 @@ test('Frame-accurate scrubbing in uniform shot columns and elapsed-time view', (
   assert.equal(timeUnit(spans, total, spans[2].start, 'shots'), 2)
   assert.equal(timeUnit(spans, total, total, 'shots'), spans.length)
 })
+test('Fractional-frame-rate scrubbing preserves every frame and the shot at each cut', () => {
+  const fps = 30000 / 1001
+  const frameLengths = [7, 1, 19, 3]
+  const frameCount = frameLengths.reduce((sum, length) => sum + length, 0)
+  let duration = 0
+  const fractionalSpans = frameLengths.map((frames, index) => {
+    const start = duration
+    const length = frames / fps
+    duration += length
+    return { start, length, index }
+  })
+  // Independent frame-space oracle: columns 0, 1, 2, 3 start at frames 0, 7, 8, 27.
+  const cutFrames = [0, 7, 8, 27]
+  const tolerance = 1e-9
+  for (let frame = 0; frame < frameCount; frame++) {
+    const t = frame / fps
+    const column = cutFrames.findLastIndex((cut) => frame >= cut)
+    const expectedShot = column + (frame - cutFrames[column]) / frameLengths[column]
+    for (const mode of ['shots', 'time']) {
+      const unit = timeUnit(fractionalSpans, duration, t, mode)
+      const expectedUnit = mode === 'shots' ? expectedShot : t
+      assert.ok(Math.abs(unit - expectedUnit) < tolerance, `${mode}: position at frame ${frame}`)
+      assert.ok(
+        Math.abs(unitTime(fractionalSpans, duration, unit, mode) - t) < tolerance,
+        `${mode}: round trip at frame ${frame}`,
+      )
+      assert.ok(
+        Math.abs(unitTime(fractionalSpans, duration, expectedUnit, mode) - t) < tolerance,
+        `${mode}: inverse at independently calculated position for frame ${frame}`,
+      )
+    }
+    // Even inverse functions that agree could still classify a cut into the wrong shot.
+    assert.equal(Math.floor(timeUnit(fractionalSpans, duration, t, 'shots')), column, `shot at frame ${frame}`)
+  }
+  assert.equal(timeUnit(fractionalSpans, duration, duration, 'shots'), frameLengths.length)
+  for (const mode of ['shots', 'time']) {
+    assert.equal(unitTime(fractionalSpans, duration, Infinity, mode), duration)
+  }
+})
+
 test('A scene can take a neighbour’s place or either edge of a distant shot in both timeline modes', () => {
   const clips = spans.map((sp) => ({ ...sp, scene: { id: 'scene-' + sp.index } }))
   for (const mode of ['shots', 'time']) {
