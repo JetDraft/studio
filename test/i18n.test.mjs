@@ -8,6 +8,7 @@ import {
   browserLanguage, language, languageChoice, languages, locale, localized, modelLabel,
   preferenceKey, setLanguage, subscribeLanguage, systemMessage, tr,
 } from '../src/i18n.ts'
+import { timelineAudioMuteLabel } from '../src/audioMuteLabel.ts'
 import { productionContext } from '../src/assistantContext.ts'
 import { reviewPrompt } from '../src/director.ts'
 import { jobTitle } from '../src/generationActivity.ts'
@@ -103,6 +104,37 @@ test('language changes are live, persisted only for explicit selections and last
   Object.defineProperty(globalThis, 'localStorage', { get() { throw Error('blocked') } })
   await setLanguage('ru')
   assert.equal(labels.ready, 'Готово')
+})
+
+test('provider activation and timeline audio muting keep distinct localized actions', async (t) => {
+  t.after(() => setLanguage('ru', false))
+  await setLanguage('en', false)
+
+  // Registry power controls translate these tokens with trailing whitespace.
+  // tr() trims keys for lookup but preserves the spacing around a translation.
+  assert.equal(tr('Включить ') + 'Provider', 'Enable Provider')
+  assert.equal(tr('Отключить ') + 'Provider', 'Disable Provider')
+  assert.equal(tr('Выключить'), 'Disable')
+
+  assert.equal(timelineAudioMuteLabel(false, 'Speech'), 'Mute track “Speech” throughout the film')
+  assert.equal(timelineAudioMuteLabel(true, 'Speech'), 'Unmute track “Speech” throughout the film')
+  assert.equal(timelineAudioMuteLabel(false, 'Speech', 'At the edge'), 'Mute track “Speech” in scene “At the edge”')
+  assert.equal(timelineAudioMuteLabel(true, 'Speech', 'At the edge'), 'Unmute track “Speech” in scene “At the edge”')
+
+  for (const code of Object.keys(languages)) {
+    await setLanguage(code, false)
+    for (const muted of [false, true]) {
+      const whole = timelineAudioMuteLabel(muted, 'TRACK')
+      assert.ok(whole.includes('TRACK'), code)
+      assert.ok(!whole.includes('{0}'), code)
+      const scene = timelineAudioMuteLabel(muted, 'TRACK', 'SCENE')
+      assert.ok(scene.includes('TRACK'), code)
+      assert.ok(scene.includes('SCENE'), code)
+      assert.ok(!/\{[01]\}/.test(scene), code)
+    }
+  }
+  await setLanguage('zh', false)
+  assert.equal(timelineAudioMuteLabel(false, 'TRACK', 'SCENE'), '将场景“SCENE”中的轨道“TRACK”静音')
 })
 
 test('UI localization never changes assistant instructions or author text', async () => {
